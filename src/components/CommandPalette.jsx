@@ -35,7 +35,7 @@ export const CommandPalette = ({ isOpen, onClose, onOpenResume }) => {
       id: 'nav-architecture',
       category: 'Navigation',
       title: 'System Architecture Blueprints',
-      subtitle: 'Interactive 3-tier data-flow diagrams & request traces',
+      subtitle: 'Interactive three-layer data-flow diagrams & request traces',
       icon: Terminal,
       action: () => {
         window.location.hash = '#architecture';
@@ -106,10 +106,27 @@ export const CommandPalette = ({ isOpen, onClose, onOpenResume }) => {
       id: 'proj-appraisal',
       category: 'Live Project Demos',
       title: 'TCE Appraisal System — Live Demo',
-      subtitle: 'Institutional governance portal for 350+ faculty',
+      subtitle: 'Built for 350+ faculty across 16 departments; 61 onboarded in the live rollout',
       icon: ExternalLink,
       badge: 'Live Portal',
-      action: () => window.open('https://tce-apprisal.vercel.app/', '_blank')
+      action: () => window.open('https://tfpep.tceapps.in/', '_blank')
+    },
+    {
+      id: 'proj-terragrid',
+      category: 'Live Project Demos',
+      title: 'TerraGrid AI — Live Geospatial Platform',
+      subtitle: 'NASA POWER, NREL, MapLibre GL & Gemini 5-tool orchestrator',
+      icon: ExternalLink,
+      badge: 'Live Render',
+      action: () => window.open('https://terragrid-ai.onrender.com/', '_blank')
+    },
+    {
+      id: 'proj-study-terragrid',
+      category: 'Case Studies',
+      title: 'TerraGrid AI Technical Deep-Dive',
+      subtitle: 'Geospatial screening, spatial cache, provenance & system architecture',
+      icon: ArrowRight,
+      action: () => navigate('/projects/terragrid')
     },
     {
       id: 'proj-study-rowl',
@@ -123,7 +140,7 @@ export const CommandPalette = ({ isOpen, onClose, onOpenResume }) => {
       id: 'proj-study-appraisal',
       category: 'Case Studies',
       title: 'TCE Appraisal Technical Deep-Dive',
-      subtitle: 'Read 4-tier RBAC, PDF generation & rubric modeling',
+      subtitle: 'Read 5-role RBAC (4-stage approval), PDF generation & rubric modeling',
       icon: ArrowRight,
       action: () => navigate('/projects/college-appraisal')
     },

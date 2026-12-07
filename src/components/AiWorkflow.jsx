@@ -6,7 +6,7 @@ export const AiWorkflow = () => {
   const { heading, subheading, steps } = portfolioData.aiWorkflow;
 
   return (
-    <section id="workflow" className="py-20 border-b border-[#222b38]">
+    <section id="workflow" className="py-20 border-b border-[#222b38] scroll-mt-20">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-12">
         
         {/* Section Header */}

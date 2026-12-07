@@ -32,7 +32,7 @@ export async function streamMentalReflection(userCheckin: string) {
     rbac: {
       file: 'rbac-auth.php (TCE Appraisal)',
       code: `<?php
-// TCE Appraisal: 4-Tier RBAC & Prepared Session Defense
+// TCE Appraisal: 5-Role RBAC (4-Stage Approval) & Session Defense
 function verifyFacultyAccess(PDO $pdo, int $staffId, string $reqRole): bool {
     $stmt = $pdo->prepare("SELECT role, is_active FROM faculty_governance 
                            WHERE staff_id = :id AND status = 'APPROVED'");
@@ -76,6 +76,18 @@ function isFuzzyCommandMatch(spoken, target = 'again') {
   const skelB = phoneticSkeleton(target);
   return levenshteinDistance(skelA, skelB) <= 1;
 }`
+    },
+    terragrid: {
+      file: 'spatialCache.ts (TerraGrid AI)',
+      code: `// TerraGrid AI: 30-Min Grid-Cell Spatial Cache & Provenance
+export function formatGridCell(lat: number, lon: number): string {
+  return \`\${lat.toFixed(2)},\${lon.toFixed(2)}\`;
+}
+
+// 5-Tool Gemini Orchestrator + LIVE / MODELED Provenance
+// -> geocode_location | fetch_nasa_power_solar_wind
+// -> fetch_nrel_resource_assessment | search_gem_power_plants
+// -> query_grid_substations (30m TTL, max 250 entries)`
     }
   };
 
@@ -185,7 +197,7 @@ function isFuzzyCommandMatch(spoken, target = 'again') {
 
             {/* Subtle disclaimer / positioning */}
             <p className="text-xs text-[#8b949e]/80 font-mono pt-2">
-              * Grounded in systems engineering — 4-tier RBAC, HTTP-only JWT security, normalized 3NF schemas, and sub-300ms LLM inference.
+              * Grounded in systems engineering — 5-role RBAC across a 4-stage approval chain, HTTP-only JWT security, normalized 3NF schemas, and sub-300ms LLM inference.
             </p>
           </div>
 
@@ -252,6 +264,16 @@ function isFuzzyCommandMatch(spoken, target = 'again') {
                     }`}
                   >
                     voice.js
+                  </button>
+                  <button
+                    onClick={() => handleTabChange('terragrid')}
+                    className={`px-2 py-1 rounded transition-colors cursor-pointer ${
+                      heroTab === 'terragrid'
+                        ? 'bg-[#38bdf8] text-[#090d12] font-bold'
+                        : 'bg-[#18202b] text-[#8b949e] hover:text-[#f0f6fc]'
+                    }`}
+                  >
+                    terragrid.ts
                   </button>
                 </div>
               </div>
@@ -383,8 +405,8 @@ function isFuzzyCommandMatch(spoken, target = 'again') {
                 <span className="text-[11px] font-mono text-[#8b949e] uppercase tracking-wider">Institutional Scale</span>
                 <Award className="w-4 h-4 text-emerald-400 group-hover:scale-110 transition-transform" />
               </div>
-              <div className="text-2xl sm:text-3xl font-bold font-mono text-[#f0f6fc]">350+</div>
-              <p className="text-xs text-[#8b949e] mt-1">Faculty & staff governed in TCE Appraisal</p>
+              <div className="text-2xl sm:text-3xl font-bold font-mono text-[#f0f6fc]">350+ / 61</div>
+              <p className="text-xs text-[#8b949e] mt-1">Built for 350+ faculty across 16 departments; 61 onboarded in the live rollout</p>
             </SpotlightCard>
           </div>
 

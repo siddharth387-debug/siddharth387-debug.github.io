@@ -1,9 +1,13 @@
 import React from 'react';
 import { X, Download, Printer, ExternalLink, Mail, MapPin, Phone } from 'lucide-react';
 import { Github, Linkedin } from './Icons';
+import { portfolioData } from '../data/portfolioData';
 
 export const ResumeModal = ({ isOpen, onClose }) => {
   if (!isOpen) return null;
+
+  const rowlProject = portfolioData.projects.find((p) => p.id === 'rowl-ai');
+  const appraisalProject = portfolioData.projects.find((p) => p.id === 'college-appraisal');
 
   const handlePrint = () => {
     window.open('./Siddharth_K_Resume.pdf', '_blank');
@@ -93,7 +97,7 @@ export const ResumeModal = ({ isOpen, onClose }) => {
               SUMMARY
             </h2>
             <p className="text-xs leading-relaxed text-[#c9d1d9]">
-              Full-Stack Software Engineer and MCA candidate (CGPA 8.47) who architects, tests, and deploys production MERN stack applications with React, Node.js, Express.js, and MongoDB. Engineered an institutional faculty appraisal platform live across 16 academic departments with 61+ faculty onboarded, and a deployed LLM-powered mental wellness platform backed by automated Jest and Supertest suites. Experienced in REST API design, JWT and Google OAuth authentication, 5-tier Role-Based Access Control (RBAC), HMAC-SHA256 webhook security, and fault-tolerant LLM API integration (Groq, Gemini).
+              Full-Stack Software Engineer and MCA candidate (CGPA 8.47) who architects, tests, and deploys production MERN stack applications with React, Node.js, Express.js, and MongoDB. Engineered an institutional faculty appraisal platform built for 350+ faculty across 16 departments (61 onboarded in the live rollout), and a deployed LLM-powered mental wellness platform backed by automated Jest and Supertest suites. Experienced in REST API design, JWT and Google OAuth authentication, 5 roles across a 4-stage approval chain (RBAC), HMAC-SHA256 webhook security, and fault-tolerant LLM API integration (Groq, Gemini).
             </p>
           </div>
 
@@ -127,17 +131,17 @@ export const ResumeModal = ({ isOpen, onClose }) => {
               </div>
               <div className="text-[11px] font-mono text-[#38bdf8] flex flex-wrap items-center gap-1.5">
                 <span>MERN Stack | Institutional Governance Platform | Live:</span>
-                <a href="https://tfpep.tceapps.in/" target="_blank" rel="noopener noreferrer" className="underline hover:text-[#7dd3fc]">tfpep.tceapps.in</a>
+                <a href={appraisalProject?.liveUrl} target="_blank" rel="noopener noreferrer" className="underline hover:text-[#7dd3fc]">tfpep.tceapps.in</a>
                 <span>|</span>
-                <a href="https://github.com/siddharth387-debug/Tce-apprisal" target="_blank" rel="noopener noreferrer" className="underline hover:text-[#7dd3fc]">GitHub Repository</a>
+                <a href={appraisalProject?.githubUrl} target="_blank" rel="noopener noreferrer" className="underline hover:text-[#7dd3fc]">GitHub Repository</a>
                 <span>|</span>
-                <a href="https://www.loom.com/share/2c768659961f43c486b898fe0e4a0f28" target="_blank" rel="noopener noreferrer" className="underline hover:text-[#7dd3fc] font-bold">Loom Demo</a>
+                <a href={appraisalProject?.loomUrl} target="_blank" rel="noopener noreferrer" className="underline hover:text-[#7dd3fc] font-bold">Loom Demo</a>
               </div>
               <ul className="list-disc list-inside text-xs text-[#8b949e] space-y-1">
-                <li>Architected and deployed an institutional appraisal platform active across 16 academic departments, with 61 faculty members onboarded.</li>
-                <li>Implemented institution-domain Google OAuth, five governance roles (Faculty, HoD, IQAC, Registrar, Principal), and dual-layer session security: single-active-session enforcement plus a 15-minute inactivity timeout with draft auto-save.</li>
+                <li>Built for 350+ faculty across 16 departments; 61 onboarded in the live rollout.</li>
+                <li>Implemented institution-domain Google OAuth, 5 roles across a 4-stage approval chain (Faculty → HoD → IQAC → Registrar → Principal review), and dual-layer session security: single-active-session enforcement plus a 15-minute inactivity timeout with draft auto-save.</li>
                 <li>Secured the ERP staff-sync webhook with HMAC-SHA256 signature verification, institutional-domain filtering, and a privilege lockout preventing automated assignment of leadership roles.</li>
-                <li>Designed four-level approval and rejection workflows with server-side PDF and Excel reports, automated email notifications, and scheduled daily database backups.</li>
+                <li>Designed 4-stage approval and rejection workflows with server-side PDF and Excel reports, automated email notifications, and scheduled daily database backups.</li>
                 <li>Integrated the Gemini API with a three-model fallback cascade and a deterministic rule-based fallback for evaluator feedback synthesis; resolved a production outage caused by a retired Gemini model by migrating to supported endpoints.</li>
               </ul>
             </div>
@@ -152,11 +156,11 @@ export const ResumeModal = ({ isOpen, onClose }) => {
               </div>
               <div className="text-[11px] font-mono text-[#38bdf8] flex flex-wrap items-center gap-1.5">
                 <span>MERN Stack | Mental Wellness &amp; Reflection Platform | Live:</span>
-                <a href="https://rowl-ai-pink.vercel.app/" target="_blank" rel="noopener noreferrer" className="underline hover:text-[#7dd3fc]">rowl-ai-pink.vercel.app</a>
+                <a href={rowlProject?.liveUrl} target="_blank" rel="noopener noreferrer" className="underline hover:text-[#7dd3fc]">rowl-ai-pink.vercel.app</a>
                 <span>|</span>
-                <a href="https://github.com/siddharth387-debug/rowl-ai" target="_blank" rel="noopener noreferrer" className="underline hover:text-[#7dd3fc]">GitHub Repository</a>
+                <a href={rowlProject?.githubUrl} target="_blank" rel="noopener noreferrer" className="underline hover:text-[#7dd3fc]">GitHub Repository</a>
                 <span>|</span>
-                <a href="https://www.loom.com/share/3acb715328d84e7f90f9ac460a537dcd" target="_blank" rel="noopener noreferrer" className="underline hover:text-[#7dd3fc] font-bold">Loom Demo</a>
+                <a href={rowlProject?.loomUrl} target="_blank" rel="noopener noreferrer" className="underline hover:text-[#7dd3fc] font-bold">Loom Demo</a>
               </div>
               <ul className="list-disc list-inside text-xs text-[#8b949e] space-y-1">
                 <li>Built and deployed a six-module full-stack web application featuring Sera, a conversational wellness companion powered by Llama 3.1/3.3 through the Groq Cloud Inference API (~280ms latency).</li>

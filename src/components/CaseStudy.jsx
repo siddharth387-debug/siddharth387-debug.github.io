@@ -9,6 +9,8 @@ import { Github } from './Icons';
 import { portfolioData } from '../data/portfolioData';
 import rowlAiScreenshot from '../assets/rowl-ai-preview.png';
 import tceAppraisalScreenshot from '../assets/tce-appraisal-preview.png';
+import terragridScreenshot from '../assets/terragrid-preview.png';
+import terragridArchDiagram from '../assets/terragrid-architecture.jpg';
 import flowstateLofiScreenshot from '../assets/flowstate-lofi-preview.png';
 
 export const CaseStudy = () => {
@@ -185,6 +187,8 @@ export const CaseStudy = () => {
               <p className="text-[11px] text-[#8b949e]">
                 {project.id === 'service-marketplace'
                   ? 'HTML5, CSS3, Vanilla JS Form Controllers'
+                  : project.id === 'terragrid'
+                  ? 'React 19 + TypeScript + MapLibre GL Vector Map (120 km Radius HUD)'
                   : project.id === 'flowstate-lofi'
                   ? 'Trusted-Types Content Script HUD & Extension Popup (MV3)'
                   : 'React.js SPA with stateful component hierarchy'}
@@ -200,6 +204,8 @@ export const CaseStudy = () => {
               <p className="text-[11px] text-[#8b949e]">
                 {project.id === 'service-marketplace'
                   ? 'PHP MVC / Procedural backend with session management'
+                  : project.id === 'terragrid'
+                  ? 'Express TypeScript Gateway + Gemini 5-Tool Orchestrator (/api/chat)'
                   : project.id === 'flowstate-lofi'
                   ? 'MV3 Service Worker + Main-World MediaSession Page Bridge'
                   : 'Node.js & Express.js REST API with JWT validation'}
@@ -215,6 +221,8 @@ export const CaseStudy = () => {
               <p className="text-[11px] text-[#8b949e]">
                 {project.id === 'service-marketplace'
                   ? 'MySQL Relational Schema (Normalized with indexes)'
+                  : project.id === 'terragrid'
+                  ? '30-Min Grid-Cell Spatial Cache (250 entries) + NASA POWER, NREL & OSM APIs'
                   : project.id === 'flowstate-lofi'
                   ? 'chrome.storage.local Persistent Beat Drop Bookmarks'
                   : 'MongoDB document collections with indexed schemas'}
@@ -233,6 +241,8 @@ export const CaseStudy = () => {
                     ? 'Groq Cloud API (Sera AI conversational reflection)'
                     : project.id === 'college-appraisal'
                     ? 'Backend LLM Evaluation & Accomplishment Synthesis'
+                    : project.id === 'terragrid'
+                    ? 'Gemini @google/genai 5-Tool Spatial Orchestrator with LIVE/MODELED Provenance Traces'
                     : project.id === 'flowstate-lofi'
                     ? 'Phonetic Skeleton + Levenshtein Edit-Distance Voice Classifier & Smart Auto-Ducking'
                     : 'Interactive Client-Side Prompt State Inspector'}
@@ -393,7 +403,9 @@ export const CaseStudy = () => {
 // ==========================================
 const ProjectFeatureWalkthrough = ({ project }) => {
   const [tab, setTab] = useState(
-    project.id === 'college-appraisal' ? 'screenshot' : project.id === 'rowl-ai' ? 'screenshot' : 'details'
+    project.id === 'college-appraisal' || project.id === 'rowl-ai' || project.id === 'terragrid'
+      ? 'screenshot'
+      : 'details'
   );
 
   // 1. TCE Appraisal Walkthrough
@@ -425,7 +437,7 @@ const ProjectFeatureWalkthrough = ({ project }) => {
                 tab === 'roles' ? 'bg-[#38bdf8] text-[#090d12] font-bold shadow-sm' : 'text-[#8b949e] hover:text-[#f0f6fc]'
               }`}
             >
-              4-Tier Roles
+              5-Role RBAC (4-Stage)
             </button>
             <button
               onClick={() => setTab('rubric')}
@@ -451,8 +463,8 @@ const ProjectFeatureWalkthrough = ({ project }) => {
           <Shield className="w-4 h-4 text-[#38bdf8] shrink-0 mt-0.5" />
           <div className="leading-relaxed">
             <strong className="text-[#f0f6fc]">Institutional Access Notice for Evaluators:</strong> The live production deployment at{' '}
-            <a href="https://tce-appraisal.vercel.app/" target="_blank" rel="noopener noreferrer" className="text-[#38bdf8] underline font-bold">
-              tce-appraisal.vercel.app
+            <a href="https://tfpep.tceapps.in/" target="_blank" rel="noopener noreferrer" className="text-[#38bdf8] underline font-bold">
+              tfpep.tceapps.in
             </a>{' '}
             is actively secured behind Google OAuth restricted to verified <code className="text-[#f0f6fc]">@tce.edu</code> institutional accounts. This interactive walkthrough showcases the live application interface, role views, scoring logic, and report exports engineered into the system.
           </div>
@@ -469,13 +481,13 @@ const ProjectFeatureWalkthrough = ({ project }) => {
               />
             </div>
             <div className="flex items-center justify-between px-3 py-1.5 text-xs font-mono text-[#8b949e]">
-              <span>Official Portal UI: https://tce-appraisal.vercel.app/</span>
-              <span className="text-emerald-400 font-bold">● Deployed on Vercel</span>
+              <span>Official Portal UI: https://tfpep.tceapps.in/</span>
+              <span className="text-emerald-400 font-bold">● Deployed Live</span>
             </div>
           </div>
         )}
 
-        {/* Tab 1: 4-Tier Governance Roles */}
+        {/* Tab 1: 5 Roles Across a 4-Stage Approval Chain */}
         {tab === 'roles' && (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 font-mono text-xs">
             <div className="p-5 rounded-xl border border-[#222b38] bg-[#12171f] space-y-2.5">
@@ -493,12 +505,12 @@ const ProjectFeatureWalkthrough = ({ project }) => {
             <div className="p-5 rounded-xl border border-[#222b38] bg-[#12171f] space-y-2.5">
               <div className="flex items-center justify-between">
                 <span className="text-purple-400 font-bold flex items-center gap-1.5">
-                  <Users className="w-4 h-4" /> 2. Registrar Governance
+                  <Users className="w-4 h-4" /> 2. Registrar &amp; IQAC Governance
                 </span>
                 <span className="px-2 py-0.5 rounded bg-purple-500/10 text-purple-300 text-[10px] border border-purple-500/20">Institutional Oversight</span>
               </div>
               <p className="text-[11px] text-[#8b949e] leading-relaxed">
-                Manages directory across all 16 departments (350+ faculty), controls Dynamic HoD Rotation Handover (<code className="text-[#38bdf8]">/api/directory/change-hod</code>), and enforces accreditation filing deadlines.
+                Built for 350+ faculty across 16 departments (61 onboarded in the live rollout); manages 5 roles across a 4-stage approval chain (Faculty → HoD → IQAC → Registrar → Principal review) and Dynamic HoD Rotation Handover (<code className="text-[#38bdf8]">/api/directory/change-hod</code>).
               </p>
             </div>
 
@@ -873,6 +885,109 @@ const ProjectFeatureWalkthrough = ({ project }) => {
             </div>
           </div>
         </div>
+      </section>
+    );
+  }
+
+  // 6. TerraGrid AI Walkthrough
+  if (project.id === 'terragrid') {
+    return (
+      <section className="space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#222b38] pb-4">
+          <div className="space-y-1">
+            <h2 className="text-xl font-bold text-[#f0f6fc] flex items-center gap-2 font-mono">
+              <span className="text-[#38bdf8]">03.</span> Interactive Geospatial Console &amp; System Architecture
+            </h2>
+            <p className="text-xs text-[#8b949e] font-mono">
+              Inspect the MapLibre pre-feasibility HUD, system architecture diagram, and 5-tool Gemini API gateway.
+            </p>
+          </div>
+
+          <div className="flex items-center gap-1.5 bg-[#090d12] p-1 rounded-lg border border-[#222b38] font-mono text-xs shrink-0 flex-wrap">
+            <button
+              onClick={() => setTab('screenshot')}
+              className={`px-3 py-1.5 rounded transition-all cursor-pointer ${
+                tab === 'screenshot' ? 'bg-[#38bdf8] text-[#090d12] font-bold shadow-sm' : 'text-[#8b949e] hover:text-[#f0f6fc]'
+              }`}
+            >
+              📸 Live UI Preview
+            </button>
+            <button
+              onClick={() => setTab('arch-diagram')}
+              className={`px-3 py-1.5 rounded transition-all cursor-pointer ${
+                tab === 'arch-diagram' ? 'bg-[#38bdf8] text-[#090d12] font-bold shadow-sm' : 'text-[#8b949e] hover:text-[#f0f6fc]'
+              }`}
+            >
+              🏗️ Architecture Diagram
+            </button>
+            <button
+              onClick={() => setTab('tools')}
+              className={`px-3 py-1.5 rounded transition-all cursor-pointer ${
+                tab === 'tools' ? 'bg-[#38bdf8] text-[#090d12] font-bold shadow-sm' : 'text-[#8b949e] hover:text-[#f0f6fc]'
+              }`}
+            >
+              🔌 5 Gemini Spatial Tools
+            </button>
+          </div>
+        </div>
+
+        <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-start gap-3 text-xs font-mono text-amber-200">
+          <Shield className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+          <div className="leading-relaxed">
+            <strong className="text-[#f0f6fc]">Pre-Feasibility Screening Disclaimer:</strong> Resource yield, capacity factor, and LCOE outputs are preliminary screening estimates derived from NASA POWER, NREL, and OpenStreetMap APIs. They supplement — rather than replace — statutory DPRs or CEA/CTUIL/STU interconnection studies.
+          </div>
+        </div>
+
+        {tab === 'screenshot' && (
+          <div className="rounded-xl overflow-hidden border border-[#222b38] bg-[#090d12] shadow-2xl p-2 space-y-2">
+            <div className="relative rounded-lg overflow-hidden border border-[#222b38]">
+              <img
+                src={terragridScreenshot}
+                alt="TerraGrid AI Geospatial Screening Dashboard Preview"
+                className="w-full object-cover max-h-[500px] object-center"
+              />
+            </div>
+            <div className="flex items-center justify-between px-3 py-1.5 text-xs font-mono text-[#8b949e]">
+              <span>Live Gateway: https://terragrid-ai.onrender.com/</span>
+              <span className="text-emerald-400 font-bold">● NASA POWER + NREL + MapLibre GL</span>
+            </div>
+          </div>
+        )}
+
+        {tab === 'arch-diagram' && (
+          <div className="rounded-xl overflow-hidden border border-[#222b38] bg-[#090d12] shadow-2xl p-3 space-y-3">
+            <div className="rounded-lg overflow-hidden border border-[#222b38] bg-white">
+              <img
+                src={terragridArchDiagram}
+                alt="TerraGrid AI End-to-End Three-Layer System Architecture Diagram"
+                className="w-full object-contain max-h-[540px]"
+              />
+            </div>
+            <div className="flex flex-wrap items-center justify-between gap-2 px-2 text-xs font-mono text-[#8b949e]">
+              <span>Client (MapLibre GL + Coordinate HUD) ↔ Express Gemini Orchestrator + 30m Cache ↔ NASA / NREL / GEM / Substations</span>
+              <span className="text-[#38bdf8] font-bold">tsx --test Verified</span>
+            </div>
+          </div>
+        )}
+
+        {tab === 'tools' && (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 font-mono text-xs">
+            {[
+              { fn: 'geocode_location', endpoint: 'GET /api/geocode', desc: 'Forward geocodes cities & solar parks via Nominatim + coordinate parser + preset hub registry.' },
+              { fn: 'fetch_nasa_power_solar_wind', endpoint: 'CERES / MERRA-2', desc: 'Fetches solar GHI, clear-sky GHI, 50m/10m wind speeds & temperature with LIVE/MODELED provenance.' },
+              { fn: 'fetch_nrel_resource_assessment', endpoint: 'PVWatts & Wind', desc: 'Computes temperature-derated PV capacity factor, 80m hub-height wind speed, optimal tilt & LCOE.' },
+              { fn: 'search_gem_power_plants', endpoint: 'Global Energy Monitor', desc: 'Queries operating, under-construction & announced plants within a 120 km – 350 km radius.' },
+              { fn: 'query_grid_substations', endpoint: 'Overpass + Registry', desc: 'Finds nearest transmission & step-up substations, reporting unrated OSM entries honestly as Unrated.' },
+              { fn: 'SpatialCacheService', endpoint: 'GET / DELETE /api/cache', desc: '0.01° grid-cell TTL cache (30m TTL, max 250 entries) paired with ADMIN_API_KEY delete protection.' }
+            ].map((item) => (
+              <div key={item.fn} className="p-4 rounded-xl bg-[#12171f] border border-[#222b38] space-y-1.5">
+                <div className="text-[#38bdf8] font-bold truncate">{item.fn}</div>
+                <div className="text-[10px] text-emerald-400">{item.endpoint}</div>
+                <p className="text-[11px] text-[#8b949e] leading-snug font-sans">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        )}
       </section>
     );
   }

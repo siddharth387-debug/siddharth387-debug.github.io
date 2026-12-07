@@ -11,6 +11,7 @@ import { audioSynth } from '../utils/audioSynth';
 import { scrollToTarget } from '../utils/smoothScroll';
 import rowlAiScreenshot from '../assets/rowl-ai-preview.png';
 import tceAppraisalScreenshot from '../assets/tce-appraisal-preview.png';
+import terragridScreenshot from '../assets/terragrid-preview.png';
 import flowstateLofiScreenshot from '../assets/flowstate-lofi-preview.png';
 
 const CARD_ARCHITECTURES = {
@@ -21,8 +22,13 @@ const CARD_ARCHITECTURES = {
   ],
   'college-appraisal': [
     { tier: 'Governance UI', name: '9-Section Rubric', detail: '200-Pt Cap Engine + Sec 9.2/9.3 & Utility Patents', color: '#38bdf8' },
-    { tier: 'RBAC & PDF Core', name: 'PHP 8.x + JWT Guard', detail: 'Faculty → HoD → Registrar → Principal + PDF Dossier', color: '#34d399' },
-    { tier: 'Relational DB', name: 'MySQL 3NF + PDO', detail: 'Parameterized Prepared SQL + Digital Audit Seal', color: '#f59e0b' }
+    { tier: 'RBAC & PDF Core', name: '5-Role / 4-Stage Guard', detail: '5 Roles Across 4-Stage Chain (Faculty → HoD → IQAC → Registrar → Principal)', color: '#34d399' },
+    { tier: 'Relational DB', name: 'MongoDB & Audit Seal', detail: 'Single-Active-Session Lock + Digital Audit Seal', color: '#f59e0b' }
+  ],
+  'terragrid': [
+    { tier: 'Geospatial UI', name: 'MapLibre GL + HUD', detail: '120 km Assessment Ring, Coordinate HUD & Trace Drawer', color: '#38bdf8' },
+    { tier: 'Orchestrator', name: 'Express + 5-Tool Gemini', detail: 'Rate-Limited /api/chat + 30m Grid-Cell Spatial Cache', color: '#34d399' },
+    { tier: 'Data Connectors', name: 'NASA / NREL / OSM Grid', detail: 'LIVE vs MODELED Provenance + Unrated Substation Guard', color: '#f59e0b' }
   ],
   'flowstate-lofi': [
     { tier: 'Extension HUD', name: 'Manifest V3 DOM', detail: 'Trusted-Types Safe Overlay + Earbud MediaSession', color: '#38bdf8' },
@@ -63,6 +69,40 @@ export const ProjectCard = ({ project, isFeatured = false }) => {
 
   // ServeHub Simulator State
   const [acidStep, setAcidStep] = useState(2);
+
+  // TerraGrid AI Simulator State
+  const [terragridHubIdx, setTerragridHubIdx] = useState(0);
+  const terragridPulseRef = useRef(null);
+
+  const terraGridHubs = [
+    {
+      name: 'Bhadla Solar Park, RJ',
+      coords: '27.54°N, 71.92°E',
+      ghi: '5.67 kWh/m²/d',
+      wind: '4.79 m/s @50m',
+      plant: 'Bhadla Solar Park (2,245 MW)',
+      substation: 'Bhadla-II 765kV PGCIL (4.3 km)',
+      provenance: 'LIVE • NASA POWER + PGCIL'
+    },
+    {
+      name: 'Kamuthi / Kayathar, TN',
+      coords: '9.35°N, 78.39°E',
+      ghi: '5.52 kWh/m²/d',
+      wind: '6.18 m/s @50m',
+      plant: 'Kamuthi Solar + Kayathar Wind (968 MW)',
+      substation: 'Thoothukudi 400kV Pooling Sub',
+      provenance: 'LIVE • NASA POWER + NIWE'
+    },
+    {
+      name: 'Mojave Corridor, CA',
+      coords: '35.01°N, -117.33°W',
+      ghi: '5.84 kWh/m²/d',
+      wind: '5.92 m/s @50m',
+      plant: 'Edwards Sanborn Storage (875 MW)',
+      substation: 'Kramer Junction 230kV Switching',
+      provenance: 'LIVE • NASA + NREL NSRDB'
+    }
+  ];
 
   // Architecture nodes ref for GSAP animation
   const archNodesRef = useRef([]);
@@ -219,6 +259,18 @@ export const ProjectCard = ({ project, isFeatured = false }) => {
     };
   }, [deckTab, voiceCmdIdx, project.id]);
 
+  // GSAP Animation for TerraGrid AI simulator
+  useEffect(() => {
+    if (deckTab !== 'simulator' || project.id !== 'terragrid') return;
+    if (terragridPulseRef.current) {
+      gsap.fromTo(
+        terragridPulseRef.current,
+        { opacity: 0.4, scale: 0.9 },
+        { opacity: 1, scale: 1.04, duration: 0.4, ease: 'power2.out' }
+      );
+    }
+  }, [deckTab, terragridHubIdx, project.id]);
+
   // GSAP Animation when switching to System Architecture tab inside card
   useEffect(() => {
     if (deckTab !== 'architecture') return;
@@ -250,6 +302,8 @@ export const ProjectCard = ({ project, isFeatured = false }) => {
       ? rowlAiScreenshot
       : project.id === 'college-appraisal'
       ? tceAppraisalScreenshot
+      : project.id === 'terragrid'
+      ? terragridScreenshot
       : project.id === 'flowstate-lofi'
       ? flowstateLofiScreenshot
       : null;
@@ -315,7 +369,9 @@ export const ProjectCard = ({ project, isFeatured = false }) => {
                 {project.id === 'rowl-ai'
                   ? 'rowl-ai-pink.vercel.app'
                   : project.id === 'college-appraisal'
-                  ? 'tce-apprisal.vercel.app'
+                  ? 'tfpep.tceapps.in'
+                  : project.id === 'terragrid'
+                  ? 'terragrid-ai.onrender.com'
                   : project.id === 'flowstate-lofi'
                   ? 'youtube.com // flowstate-mv3'
                   : project.id === 'developer-portfolio'
@@ -374,12 +430,14 @@ export const ProjectCard = ({ project, isFeatured = false }) => {
                   <span className="px-2 py-0.5 rounded bg-[#090d12]/90 text-[#38bdf8] border border-[#222b38] backdrop-blur-sm text-[11px] flex items-center gap-1.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#38bdf8] animate-ping" />
                     {project.id === 'rowl-ai' && 'Sera AI Companion • Mindful Breathing'}
-                    {project.id === 'college-appraisal' && '4-Tier Governance • 9-Section Rubric'}
+                    {project.id === 'college-appraisal' && '5-Role RBAC (4-Stage) • 9-Section Rubric'}
+                    {project.id === 'terragrid' && 'MapLibre 120 km Radius • 5-Tool Orchestrator'}
                     {project.id === 'flowstate-lofi' && 'Phonetic + Levenshtein Voice HUD'}
                   </span>
                   <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 backdrop-blur-sm text-[10px]">
                     {project.id === 'rowl-ai' && '● Groq ~280ms'}
                     {project.id === 'college-appraisal' && '● 200 Pts Rubric'}
+                    {project.id === 'terragrid' && '● NASA + NREL LIVE'}
                     {project.id === 'flowstate-lofi' && '● Auto-Ducking 20%'}
                   </span>
                 </div>
@@ -395,7 +453,7 @@ export const ProjectCard = ({ project, isFeatured = false }) => {
               <div className="flex items-center justify-between text-[11px]">
                 <span className="text-[#38bdf8] font-semibold flex items-center gap-1.5">
                   <Server className="w-3.5 h-3.5" />
-                  <span>3-Tier System Architecture Pipeline</span>
+                  <span>Three-Layer System Architecture Pipeline</span>
                 </span>
                 <button
                   type="button"
@@ -488,7 +546,7 @@ export const ProjectCard = ({ project, isFeatured = false }) => {
               {project.id === 'college-appraisal' && (
                 <div className="p-4 space-y-3 font-mono text-xs">
                   <div className="flex items-center justify-between text-[11px]">
-                    <span className="text-[#38bdf8] font-semibold">4-Tier RBAC Governance Simulator</span>
+                    <span className="text-[#38bdf8] font-semibold">5-Role RBAC (4-Stage Approval) Simulator</span>
                     <span className="text-emerald-400 font-bold">{appraisalStages[appraisalStage].score} / 200 Pts</span>
                   </div>
 
@@ -535,7 +593,60 @@ export const ProjectCard = ({ project, isFeatured = false }) => {
                 </div>
               )}
 
-              {/* 3. FLOWSTATE LO-FI LIVE GSAP VOICE & EQUALIZER SIMULATOR */}
+              {/* 3. TERRAGRID AI LIVE GEOSPATIAL ORCHESTRATOR SIMULATOR */}
+              {project.id === 'terragrid' && (
+                <div className="p-4 space-y-3 font-mono text-xs">
+                  <div className="flex items-center justify-between text-[11px]">
+                    <span className="text-[#38bdf8] font-semibold">Spatial Intel &amp; Substation Interconnect Simulator</span>
+                    <span className="text-emerald-400">{terraGridHubs[terragridHubIdx].coords}</span>
+                  </div>
+
+                  <div className="flex flex-wrap gap-1.5">
+                    {terraGridHubs.map((hub, idx) => (
+                      <button
+                        key={hub.name}
+                        type="button"
+                        onClick={() => {
+                          audioSynth.playClick();
+                          setTerragridHubIdx(idx);
+                        }}
+                        className={`px-2 py-1 rounded text-[10px] transition-all cursor-pointer border ${
+                          terragridHubIdx === idx
+                            ? 'bg-sky-500/15 text-[#38bdf8] border-[#38bdf8]/50 font-bold'
+                            : 'bg-[#12171f] text-[#8b949e] border-[#222b38] hover:text-[#f0f6fc]'
+                        }`}
+                      >
+                        📍 {hub.name}
+                      </button>
+                    ))}
+                  </div>
+
+                  <div ref={terragridPulseRef} className="p-3 rounded-lg bg-[#12171f] border border-[#222b38] space-y-2">
+                    <div className="grid grid-cols-2 gap-2 text-[10px]">
+                      <div className="p-2 rounded bg-[#090d12] border border-[#222b38]">
+                        <div className="text-[#8b949e]">Solar GHI / Wind 50m</div>
+                        <div className="text-[#38bdf8] font-bold">
+                          {terraGridHubs[terragridHubIdx].ghi} · {terraGridHubs[terragridHubIdx].wind}
+                        </div>
+                      </div>
+                      <div className="p-2 rounded bg-[#090d12] border border-[#222b38]">
+                        <div className="text-[#8b949e]">Nearest Grid Tie-In</div>
+                        <div className="text-emerald-400 font-bold truncate">
+                          {terraGridHubs[terragridHubIdx].substation}
+                        </div>
+                      </div>
+                    </div>
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] pt-1">
+                      <span className="text-[#c9d1d9]">{terraGridHubs[terragridHubIdx].plant}</span>
+                      <span className="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-bold">
+                        {terraGridHubs[terragridHubIdx].provenance}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* 4. FLOWSTATE LO-FI LIVE GSAP VOICE & EQUALIZER SIMULATOR */}
               {project.id === 'flowstate-lofi' && (
                 <div className="p-4 space-y-3 font-mono text-xs">
                   <div className="flex items-center justify-between text-[11px]">

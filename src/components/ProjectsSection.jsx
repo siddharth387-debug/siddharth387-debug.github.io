@@ -11,6 +11,7 @@ export const ProjectsSection = () => {
     { id: 'all', label: 'All Projects', count: portfolioData.projects.length },
     { id: 'ai', label: 'AI & Voice DSP', count: portfolioData.projects.filter(p => p.hasAi).length },
     { id: 'mern', label: 'Full-Stack MERN', count: portfolioData.projects.filter(p => p.filterTags?.includes('mern')).length },
+    { id: 'geospatial', label: 'Geospatial & TS', count: portfolioData.projects.filter(p => p.filterTags?.includes('geospatial')).length },
     { id: 'extension', label: 'Chrome Extension', count: portfolioData.projects.filter(p => p.filterTags?.includes('extension')).length },
     { id: 'php', label: 'PHP & MySQL', count: portfolioData.projects.filter(p => p.filterTags?.includes('php')).length },
   ];
@@ -21,7 +22,7 @@ export const ProjectsSection = () => {
   });
 
   return (
-    <section id="projects" className="py-20 border-b border-[#222b38]">
+    <section id="projects" className="py-20 border-b border-[#222b38] scroll-mt-20">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-10">
         
         {/* Section Header with Filter Controls */}
@@ -77,7 +78,7 @@ export const ProjectsSection = () => {
               <ProjectCard project={portfolioData.projects[0]} isFeatured={true} />
             </div>
 
-            {/* Projects 02 & 03: TCE Appraisal & FlowState Lo-Fi Chrome Extension */}
+            {/* Projects 02 & 03: TCE Appraisal & TerraGrid AI */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
               {portfolioData.projects[1] && (
                 <div data-gsap-item className="flex">
@@ -91,7 +92,7 @@ export const ProjectsSection = () => {
               )}
             </div>
 
-            {/* Projects 04 & 05: ServeHub & Developer Portfolio */}
+            {/* Projects 04 & 05: FlowState Lo-Fi & ServeHub */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
               {portfolioData.projects[3] && (
                 <div data-gsap-item className="flex">
@@ -104,6 +105,13 @@ export const ProjectsSection = () => {
                 </div>
               )}
             </div>
+
+            {/* Project 06: Developer Portfolio */}
+            {portfolioData.projects[5] && (
+              <div data-gsap-item>
+                <ProjectCard project={portfolioData.projects[5]} isFeatured={false} />
+              </div>
+            )}
           </div>
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">

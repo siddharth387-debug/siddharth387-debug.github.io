@@ -18,40 +18,40 @@ export const Navbar = ({ onOpenResume, onOpenCommandPalette }) => {
 
   const navLinks = [
     { name: 'Work', href: isHomePage ? '#projects' : '/#projects' },
-    { name: 'Architecture', href: isHomePage ? '#architecture' : '/#architecture' },
+    { name: 'Blueprints', href: isHomePage ? '#architecture' : '/#architecture' },
     { name: 'About', href: isHomePage ? '#about' : '/#about' },
     { name: 'Engineering', href: isHomePage ? '#workflow' : '/#workflow' },
-    { name: 'LLM Architecture', href: isHomePage ? '#prompting' : '/#prompting' },
+    { name: 'Architecture', href: isHomePage ? '#prompting' : '/#prompting' },
     { name: 'Contact', href: isHomePage ? '#contact' : '/#contact' },
   ];
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-[#222b38] bg-[#090d12]/90 backdrop-blur-md">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
         {/* Brand */}
         <Link 
           to="/" 
           onClick={() => audioSynth.playClick()}
-          className="flex items-center gap-2.5 text-base font-semibold tracking-tight text-[#f0f6fc] hover:text-[#38bdf8] transition-colors"
+          className="flex items-center gap-2.5 text-base font-semibold tracking-tight text-[#f0f6fc] hover:text-[#38bdf8] transition-colors shrink-0 whitespace-nowrap"
         >
-          <div className="w-7 h-7 rounded-md bg-[#12171f] border border-[#222b38] flex items-center justify-center text-[#38bdf8]">
+          <div className="w-7 h-7 rounded-md bg-[#12171f] border border-[#222b38] flex items-center justify-center text-[#38bdf8] shrink-0">
             <Terminal className="w-4 h-4" />
           </div>
-          <span className="font-mono">{portfolioData.personal.name}</span>
-          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 text-[11px] font-mono font-normal rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 hidden sm:inline-flex">
+          <span className="font-mono whitespace-nowrap">{portfolioData.personal.name}</span>
+          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 text-[11px] font-mono font-normal rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 hidden sm:inline-flex whitespace-nowrap shrink-0">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
             open to work
           </span>
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-[#8b949e]">
+        <nav className="hidden md:flex items-center gap-5 text-sm font-medium text-[#8b949e] whitespace-nowrap">
           {navLinks.map((link) => (
             <a
               key={link.name}
               href={link.href}
               onClick={() => audioSynth.playClick()}
-              className="hover:text-[#f0f6fc] transition-colors"
+              className="hover:text-[#f0f6fc] transition-colors whitespace-nowrap shrink-0"
             >
               {link.name}
             </a>

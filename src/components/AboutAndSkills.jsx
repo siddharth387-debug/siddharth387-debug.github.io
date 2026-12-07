@@ -8,7 +8,7 @@ export const AboutAndSkills = () => {
   const { personal, education, certifications } = portfolioData;
 
   return (
-    <section id="about" className="py-20 border-b border-[#222b38]">
+    <section id="about" className="py-20 border-b border-[#222b38] scroll-mt-20">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-16">
         
         {/* About Positioning */}
@@ -33,7 +33,7 @@ export const AboutAndSkills = () => {
               I am a <span className="text-[#38bdf8]">Full-Stack Software Engineer</span> focused on building secure, production-ready web platforms, institutional governance systems, and browser extensions.
             </p>
             <p>
-              My core engineering work centers on the <strong>MERN stack</strong> (React 19, Node.js, Express, MongoDB) and <strong>PHP / MySQL</strong>. I architect end-to-end applications featuring JWT authentication in HTTP-only cookies, 4-tier role-based access control (RBAC), normalized 3NF relational schemas, cryptographic Razorpay HMAC-SHA256 webhooks, and Manifest V3 Chrome Extensions.
+              My core engineering work centers on the <strong>MERN stack</strong> (React 19, Node.js, Express, MongoDB) and <strong>PHP / MySQL</strong>. I architect end-to-end applications featuring JWT authentication in HTTP-only cookies, 5 roles across a 4-stage approval chain (RBAC), normalized 3NF relational schemas, cryptographic Razorpay HMAC-SHA256 webhooks, and Manifest V3 Chrome Extensions.
             </p>
             <p>
               Alongside core full-stack architecture, I integrate <strong>low-latency LLM inference APIs</strong> (such as Groq Cloud LPU at ~280ms) and custom <strong>Phonetic + Levenshtein DSP algorithms</strong> into production workflows with strict JSON schema validation and domain guardrails.
@@ -224,11 +224,11 @@ export const AboutAndSkills = () => {
                 </div>
 
                 <p className="text-sm text-[#8b949e] leading-relaxed">
-                  Architected TCE Faculty Appraisal System supporting 350+ faculty with 3-tier Role-Based Access Control and automated PDF dispatch.
+                  Architected TCE Faculty Appraisal System built for 350+ faculty across 16 departments (61 onboarded in the live rollout), with 5 roles across a 4-stage approval chain and automated PDF dispatch.
                 </p>
 
                 <div className="flex flex-wrap gap-1.5">
-                  {["PHP 8.x", "3-Tier RBAC", "PDF Generation", "Faculty Governance", "Audit Trail", "Session State"].map((sys) => (
+                  {["PHP 8.x", "5-Role RBAC (4-Stage)", "PDF Generation", "Faculty Governance", "Audit Trail", "Session State"].map((sys) => (
                     <span
                       key={sys}
                       className="px-2.5 py-1 rounded-md text-xs font-mono bg-[#090d12] text-[#c9d1d9] border border-[#222b38]"
@@ -241,7 +241,7 @@ export const AboutAndSkills = () => {
 
               <div className="mt-4 pt-3 border-t border-[#222b38]/70 text-xs font-mono text-[#8b949e] flex items-center justify-between">
                 <span>Scale Deployed</span>
-                <span className="text-amber-400 font-bold">350+ Users Governed</span>
+                <span className="text-amber-400 font-bold">Built for 350+ (16 Depts) · 61 Onboarded</span>
               </div>
             </SpotlightCard>
 

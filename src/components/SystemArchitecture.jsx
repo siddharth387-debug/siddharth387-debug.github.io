@@ -95,14 +95,14 @@ const ARCHITECTURES = {
   'college-appraisal': {
     id: 'college-appraisal',
     name: 'TCE Faculty Appraisal',
-    badge: '4-Tier RBAC + 200-Pt Rubric + PDF Seal',
-    latency: '350+ Faculty Scale',
-    protocol: 'HTTPS / JWT Role Guards / PDO Prepared SQL / PDF Stream',
+    badge: '5-Role RBAC (4-Stage) + 200-Pt Rubric + PDF Seal',
+    latency: 'Built for 350+ (16 Depts) • 61 Onboarded',
+    protocol: 'HTTPS / Google OAuth 2.0 / JWT Role Guards / MongoDB / PDF Stream',
     tiers: [
       {
-        tier: 'TIER 01 • GOVERNANCE PORTAL',
+        tier: 'LAYER 01 • GOVERNANCE PORTAL',
         title: 'Role-Adaptive Web Workspace',
-        subtitle: 'Faculty • HoD • Registrar • Principal',
+        subtitle: 'Faculty • HoD • IQAC • Registrar • Principal',
         color: '#38bdf8',
         nodes: [
           {
@@ -118,23 +118,23 @@ const ARCHITECTURES = {
           {
             name: 'Leadership Review Console',
             tech: 'Side-by-Side Diff & Sign-Off',
-            detail: 'Enables HoDs, Registrars, and the Principal to verify claims and append remarks.'
+            detail: 'Enables HoDs, IQAC, Registrars, and the Principal to verify claims and append remarks.'
           }
         ]
       },
       {
-        tier: 'TIER 02 • RBAC & PDF ENGINE',
-        title: 'PHP 8.x Governance Server',
+        tier: 'LAYER 02 • RBAC & PDF ENGINE',
+        title: 'Node.js & Express Governance Core',
         subtitle: 'Strict State Machine & Auth Guards',
         color: '#34d399',
         nodes: [
           {
-            name: '4-Tier RBAC State Machine',
-            tech: 'JWT + Role Guard Middleware',
-            detail: 'Enforces linear promotion: Draft → HoD Verified → Registrar Audited → Principal Sealed.'
+            name: '5-Role / 4-Stage RBAC State Machine',
+            tech: 'Google OAuth + JWT Guards',
+            detail: 'Enforces 5 roles across a 4-stage approval chain (Faculty → HoD → IQAC → Registrar → Principal review).'
           },
           {
-            name: 'Server-SideScore Validator',
+            name: 'Server-Side Score Validator',
             tech: 'Zero Client-Trust Math',
             detail: 'Recomputes all 200-point rubric ceilings server-side to prevent payload manipulation.'
           },
@@ -146,25 +146,25 @@ const ARCHITECTURES = {
         ]
       },
       {
-        tier: 'TIER 03 • RELATIONAL LEDGER',
-        title: 'MySQL 3NF & Audit Trail',
-        subtitle: 'ACID Relational Storage',
+        tier: 'LAYER 03 • PERSISTENCE & AUDIT',
+        title: 'MongoDB & Audit Ledger',
+        subtitle: 'Session Locks & Fallback Cascade',
         color: '#f59e0b',
         nodes: [
           {
-            name: 'Normalized 3NF Schema',
-            tech: 'Foreign-Key Integrity',
-            detail: 'Separates faculty profiles, academic years, rubric sections, and review signatures.'
+            name: 'Single-Active-Session Lock',
+            tech: '15-Min Timeout + Auto-Save',
+            detail: 'Prevents concurrent multi-device overwrites and auto-saves drafts before idle timeout.'
           },
           {
-            name: 'PDO Prepared Statements',
-            tech: '100% SQLi Immunity',
-            detail: 'All queries use parameterized PDO bindings across all 350+ faculty records.'
+            name: 'Directory & ERP Sync Guard',
+            tech: 'HMAC-SHA256 Webhook',
+            detail: 'Built for 350+ faculty across 16 departments (61 onboarded in the live rollout) with leadership privilege lockout.'
           },
           {
-            name: 'Immutable Audit Ledger',
-            tech: 'Cryptographic Timestamps',
-            detail: 'Locks approved dossiers from post-sign-off edits with full reviewer attribution.'
+            name: 'Gemini 3-Model Fallback Cascade',
+            tech: 'LLM + Heuristic Failover',
+            detail: 'Cascades across three Gemini models down to a deterministic rule-based evaluator summary fallback.'
           }
         ]
       }
@@ -174,6 +174,90 @@ const ARCHITECTURES = {
       '[Stage 2] HoD Role Guard verifies department claims & Section 9.2/9.3 (168/200 pts)',
       '[Stage 3] Registrar Audit normalizes institutional caps via PDO transaction (179/200 pts)',
       '[Stage 4] Principal Sign-Off locks record & generates sealed PDF dossier (186/200 pts)'
+    ]
+  },
+  'terragrid': {
+    id: 'terragrid',
+    name: 'TerraGrid AI',
+    badge: 'TypeScript + MapLibre GL + Gemini 5-Tool Orchestrator',
+    latency: '30m Spatial Cache',
+    protocol: 'HTTPS / Gemini Function Calling / NASA POWER / NREL / Overpass',
+    tiers: [
+      {
+        tier: 'LAYER 01 • GEOSPATIAL CONSOLE',
+        title: 'React 19 + MapLibre GL HUD',
+        subtitle: '120 km Radius & Telemetry Views',
+        color: '#38bdf8',
+        nodes: [
+          {
+            name: 'MapLibreVectorMap',
+            tech: '120 km GeoJSON Overlay',
+            detail: 'Renders capacity-scaled solar/wind plants, 3 nearest substation interconnect lines & graticule fallback.'
+          },
+          {
+            name: 'ResourceDataView & CSV',
+            tech: 'Monthly Climatology SVG',
+            detail: 'Visualizes dual-axis monthly irradiance/wind profiles with fuel/voltage filters and CSV export.'
+          },
+          {
+            name: 'SpatialCache & ArchTester',
+            tech: 'Live Diagnostic Console',
+            detail: 'Inspects 250-entry grid-cell TTL cache hit rates and runs per-connector health checks.'
+          }
+        ]
+      },
+      {
+        tier: 'LAYER 02 • EXPRESS ORCHESTRATOR',
+        title: 'TypeScript API & 5-Tool Gemini',
+        subtitle: 'server/orchestrator.ts + Cache',
+        color: '#34d399',
+        nodes: [
+          {
+            name: '5-Tool Gemini Orchestrator',
+            tech: 'POST /api/chat + Traces',
+            detail: 'Executes geocode, NASA POWER, NREL PV/wind, GEM plants & grid substation tools with latency traces.'
+          },
+          {
+            name: 'Grid-Cell Spatial Cache',
+            tech: '30m TTL · Max 250 Entries',
+            detail: 'Keys payloads by quantized 0.01° lat/lon cells with ADMIN_API_KEY guard on DELETE /api/cache.'
+          },
+          {
+            name: 'Rate Limit & Security Guards',
+            tech: 'tsx --test Verified',
+            detail: 'Enforces /api/chat rate limits (429 Retry-After), nosniff/SAMEORIGIN headers & input validation.'
+          }
+        ]
+      },
+      {
+        tier: 'LAYER 03 • ENERGY & GRID DATA',
+        title: 'Multi-Source Connectors',
+        subtitle: 'LIVE vs. MODELED Provenance',
+        color: '#f59e0b',
+        nodes: [
+          {
+            name: 'NASA POWER API',
+            tech: 'CERES / MERRA-2 GHI & Wind',
+            detail: 'Pulls solar GHI, clear-sky GHI & 50m/10m wind speeds with analytical climatology fallback.'
+          },
+          {
+            name: 'NREL Resource Model',
+            tech: 'PVWatts CF & LCOE Model',
+            detail: 'Calculates temperature-derated PV capacity factor, 80m wind extrapolation (alpha=0.14) & tilt.'
+          },
+          {
+            name: 'GEM + Overpass Registry',
+            tech: 'Plants & Substations',
+            detail: 'Merges India/global corridors with live OSM substations, preserving unrated assets honestly as Unrated.'
+          }
+        ]
+      }
+    ],
+    traceSteps: [
+      '[Query] POST /api/chat → Gemini invokes geocode_location("Bhadla Solar Park, Rajasthan")',
+      '[Tools] Parallel calls: fetch_nasa_power_solar_wind + fetch_nrel_resource_assessment (27.54, 71.92)',
+      '[Grid] query_grid_substations resolves Bhadla-II 765kV PGCIL Pooling Station at 4.3 km geodesic distance',
+      '[Cache] Stored in SpatialCache (30m TTL) • MapLibre renders 120km ring + LIVE provenance trace'
     ]
   },
   'flowstate-lofi': {
@@ -444,7 +528,7 @@ export const SystemArchitecture = () => {
   };
 
   return (
-    <section id="architecture" className="py-20 border-b border-[#222b38] bg-[#090d12] relative overflow-hidden">
+    <section id="architecture" className="py-20 border-b border-[#222b38] bg-[#090d12] relative overflow-hidden scroll-mt-20">
       {/* Subtle Blueprint Grid Background */}
       <div
         className="absolute inset-0 opacity-[0.03] pointer-events-none"
@@ -467,7 +551,7 @@ export const SystemArchitecture = () => {
               End-to-End System Architecture
             </h2>
             <p className="text-base text-[#8b949e] leading-relaxed">
-              Interactive 3-tier engineering blueprints across my flagship systems. Select any project below or click{' '}
+              Interactive three-layer engineering blueprints across my flagship systems. Select any project below or click{' '}
               <span className="text-[#38bdf8] font-mono text-xs">⚡ Simulate Request Trace</span> to watch GSAP data packets traverse the stack.
             </p>
           </div>
@@ -523,7 +607,7 @@ export const SystemArchitecture = () => {
           </div>
         </div>
 
-        {/* 3-Tier Interactive Architecture Diagram with GSAP Flowing Conduits */}
+        {/* Three-Layer Interactive Architecture Diagram with GSAP Flowing Conduits */}
         <div ref={diagramRef} className="relative">
           {/* Desktop Animated Conduit Pipes between Tier 1 -> Tier 2 -> Tier 3 */}
           <div className="hidden lg:block absolute top-1/2 left-0 right-0 -translate-y-1/2 pointer-events-none z-0 px-12">

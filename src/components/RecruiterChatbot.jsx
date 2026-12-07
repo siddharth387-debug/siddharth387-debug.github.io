@@ -58,7 +58,12 @@ export const RecruiterChatbot = () => {
     }
     if (q.includes('appraisal') || q.includes('tce') || q.includes('college') || q.includes('faculty')) {
       return {
-        text: "The TCE Faculty Appraisal Management System was engineered for Thiagarajar College of Engineering. It digitizes annual faculty performance for 350+ faculty with 4-tier Role-Based Access Control, a 9-section accreditation rubric, and automated PDF dossier generation."
+        text: "The TCE Faculty Appraisal Management System was engineered for Thiagarajar College of Engineering. Built for 350+ faculty across 16 departments (61 onboarded in the live rollout), it enforces 5 roles across a 4-stage approval chain (Faculty → HoD → IQAC → Registrar → Principal review), a 9-section accreditation rubric, and automated PDF dossier generation."
+      };
+    }
+    if (q.includes('terragrid') || q.includes('geospatial') || q.includes('solar') || q.includes('grid') || q.includes('maplibre') || q.includes('nasa') || q.includes('nrel') || q.includes('govt') || q.includes('proposal')) {
+      return {
+        text: "TerraGrid AI (terragrid-ai.onrender.com) is a TypeScript + React 19 geospatial renewable energy screening platform built with MapLibre GL, Express, and a 5-tool Gemini function-calling orchestrator. It correlates NASA POWER climatology, NREL PV/Wind metrics, and OpenStreetMap grid substations across a 120 km radius with 30-min spatial caching."
       };
     }
     if (q.includes('flowstate') || q.includes('lofi') || q.includes('extension') || q.includes('chrome') || q.includes('voice') || q.includes('youtube')) {
@@ -108,7 +113,10 @@ export const RecruiterChatbot = () => {
       answerText = "Rowl AI is a full-stack mental wellness platform built with MERN. It integrates the Groq Cloud API to power Sera AI, an empathetic companion with non-clinical guardrails. It features Razorpay payment webhooks and is live at rowl-ai-pink.vercel.app.";
     } else if (type === 'appraisal') {
       questionText = "How does the TCE Appraisal system work?";
-      answerText = "Engineered for Thiagarajar College of Engineering, it features a 4-tier governance hierarchy (Principal, Registrar, HoD, Faculty) across a 9-section accreditation rubric (200 marks). It includes automated server-side PDF generation with digital audit seals.";
+      answerText = "Engineered for Thiagarajar College of Engineering — built for 350+ faculty across 16 departments (61 onboarded in the live rollout) — it enforces 5 roles across a 4-stage approval chain (Faculty → HoD → IQAC → Registrar → Principal review) and a 9-section accreditation rubric (200 marks) with automated PDF generation.";
+    } else if (type === 'terragrid') {
+      questionText = "Tell me about TerraGrid AI.";
+      answerText = "TerraGrid AI (live at terragrid-ai.onrender.com) is a geospatial renewable energy & grid intelligence platform built with TypeScript, React 19, MapLibre GL, Express, and a 5-tool Gemini orchestrator querying NASA POWER, NREL, and OpenStreetMap substations with 30-min spatial caching and LIVE/MODELED provenance tracking.";
     } else if (type === 'flowstate') {
       questionText = "Tell me about the FlowState Lo-Fi Chrome Extension.";
       answerText = "FlowState Lo-Fi is a Manifest V3 Chrome Extension that adds custom A–B beat looping and hands-free voice commands ('replay', 'again', 'drop') to YouTube. It uses a Phonetic Skeleton + Levenshtein fuzzy matcher, smart 20% audio auto-ducking, and Bluetooth earbud tap hooks.";
@@ -414,6 +422,12 @@ export const RecruiterChatbot = () => {
                     className="px-2 py-1 rounded bg-[#090d12] text-[#8b949e] hover:text-[#38bdf8] border border-[#222b38] hover:border-[#38bdf8]/40 transition-colors cursor-pointer shrink-0"
                   >
                     🏛️ TCE Appraisal
+                  </button>
+                  <button
+                    onClick={() => handleQuickQuestion('terragrid')}
+                    className="px-2 py-1 rounded bg-[#090d12] text-[#8b949e] hover:text-[#38bdf8] border border-[#222b38] hover:border-[#38bdf8]/40 transition-colors cursor-pointer shrink-0"
+                  >
+                    🌍 TerraGrid AI
                   </button>
                   <button
                     onClick={() => handleQuickQuestion('flowstate')}

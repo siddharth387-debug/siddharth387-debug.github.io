@@ -11,9 +11,9 @@ export const portfolioData = {
     status: "Open to opportunities (Remote / Chennai / Anywhere)",
 
     supportingStatement:
-      "I architect and deploy production full-stack applications across the MERN stack and PHP/MySQL — combining hardened backend security, multi-tier RBAC, normalized data modeling, and low-latency LLM inference.",
+      "I architect and deploy production full-stack applications across the MERN stack and PHP/MySQL — combining hardened backend security, 5-role RBAC across a 4-stage approval chain, normalized data modeling, and low-latency LLM inference.",
     shortBio:
-      "Full-stack software engineer with hands-on production experience across the MERN stack, PHP/MySQL, REST API architecture, and cloud deployment. Experienced in 4-tier RBAC governance systems, cryptographic webhook verification, Chrome Extension (Manifest V3) internals, and low-latency LLM API integrations.",
+      "Full-stack software engineer with hands-on production experience across the MERN stack, PHP/MySQL, REST API architecture, and cloud deployment. Experienced in 5-role RBAC governance systems across a 4-stage approval chain, cryptographic webhook verification, Chrome Extension (Manifest V3) internals, and low-latency LLM API integrations.",
     primaryTech: ["MERN Stack", "React 19", "Node.js & Express", "PHP & MySQL", "REST APIs & RBAC", "LLM Integration"]
 
   },
@@ -39,6 +39,7 @@ export const portfolioData = {
         "Groq Cloud API",
         "JWT / Cookies",
         "Razorpay",
+        "Jest / Supertest",
         "Vercel",
         "Render"
       ],
@@ -88,6 +89,11 @@ export const portfolioData = {
             title: "Application Deployment",
             detail:
               "Decoupled deployment pipeline: React client hosted on Vercel and Node/Express backend containerized and deployed on Render with managed environment secrets."
+          },
+          {
+            title: "Automated Test Suite",
+            detail:
+              "11 integration tests (9 backend, 2 frontend) with Jest and Supertest covering HTTP-only cookie auth, Razorpay webhook HMAC-SHA256 verification, and reflection CRUD — including validation failures and expired-session paths."
           }
         ],
 
@@ -102,16 +108,17 @@ export const portfolioData = {
       category: "Institutional Governance & RBAC Platform",
       headline: "Institutional Appraisal & Evaluation Platform",
       summary:
-        "A full-stack institutional governance platform digitizing the faculty appraisal lifecycle for 350+ faculty with 4-tier RBAC, a 200-point accreditation rubric, automated PDF dossier generation, and executive summary synthesis.",
+        "A full-stack institutional governance platform built for 350+ faculty across 16 departments (61 onboarded in the live rollout), featuring 5 roles across a 4-stage approval chain (Faculty → HoD → IQAC → Registrar → Principal review), a 200-point accreditation rubric, automated PDF dossier generation, and executive summary synthesis.",
       featured: false,
       hasAi: true,
-      aiBadge: "4-Tier RBAC + LLM Synthesis",
+      aiBadge: "5-Role RBAC (4-Stage) + LLM Synthesis",
       stack: [
         "MERN Stack",
         "React",
         "Node.js",
         "Express.js",
         "MongoDB",
+        "Google OAuth 2.0",
         "PDF Generation",
         "RBAC",
         "LLM API"
@@ -127,9 +134,9 @@ export const portfolioData = {
         problem:
           "Annual faculty appraisal in higher education traditionally relies on cumbersome paper dossiers and disconnected spreadsheets. Heads of Departments (HODs) face overwhelming administrative burdens reviewing dozens of qualitative self-appraisals, tracking research metrics, and compiling standardized institutional audit reports.",
         solution:
-          "Developed a unified MERN platform featuring 4-tier role-based workflows (Faculty, HoD, Registrar, Principal) across a 9-section accreditation rubric (200 marks), hardened JWT leadership guards on review endpoints, custom multi-year appraisal cycles, and automated server-side PDF dossier generation with digital audit seals.",
+          "Developed a unified MERN platform built for 350+ faculty across 16 departments (61 onboarded in the live rollout), featuring 5 roles across a 4-stage approval chain (Faculty → HoD → IQAC → Registrar → Principal review), a 9-section accreditation rubric (200 marks), hardened JWT leadership guards on review endpoints, custom multi-year appraisal cycles, and automated server-side PDF dossier generation with digital audit seals.",
         architecture: {
-          client: "React.js role-gated dashboards (Faculty Submission, HOD Evaluation, Registrar & Principal Audit)",
+          client: "React.js role-gated dashboards across 5 roles (Faculty, HoD, IQAC, Registrar, Principal)",
           backend: "Express.js REST API with hardened JWT role-based access control and leadership authorization guards",
           database: "MongoDB storing multi-year appraisal submissions, 9-section scoring rubrics (including Utility Patents & Section 9.2/9.3 metrics), and audit trails",
           documentEngine: "Server-side PDF generation module rendering institutional appraisal dossiers with digital verification seals",
@@ -139,14 +146,24 @@ export const portfolioData = {
           step1: "Faculty submits multi-category 9-section self-appraisal (200 marks) with teaching logs, patents, and publication metrics",
           step2: "Backend enforces JWT & leadership role guards and validates structured inputs against institutional rubrics",
           step3: "LLM evaluates narrative clarity and generates a neutral, objective executive summary draft",
-          step4: "System validates generated summary against safety filters and routes dossier through HoD → Registrar → Principal pipeline",
+          step4: "System validates generated summary against safety filters and routes dossier through the 4-stage approval chain (Faculty → HoD → IQAC → Registrar → Principal review)",
           step5: "Leadership reviews, overrides, or approves the evaluation before generating the digitally sealed PDF appraisal dossier"
         },
         engineeringDecisions: [
           {
-            title: "4-Tier RBAC & Leadership Endpoint Guards",
+            title: "5-Role RBAC Across a 4-Stage Approval Chain",
             detail:
-              "Engineered strict JWT authentication and role-based transition guards (Faculty → HoD → Registrar → Principal) across all review and multi-year appraisal endpoints."
+              "Engineered strict JWT authentication and role-based transition guards across 5 roles and a 4-stage approval chain (Faculty → HoD → IQAC → Registrar → Principal review) on all review and multi-year appraisal endpoints."
+          },
+          {
+            title: "Institution-Domain Google OAuth & Session Hardening",
+            detail:
+              "Sign-in restricted to verified @tce.edu accounts, with single-active-session enforcement, a 15-minute inactivity timeout, and draft auto-save so faculty never lose a partially completed appraisal."
+          },
+          {
+            title: "Production Incident: Model Retirement → Fallback Cascade",
+            detail:
+              "A retired Gemini model broke evaluation synthesis in production. Migrated to supported endpoints and built a three-model fallback cascade with a deterministic rule-based fallback, so summary generation degrades gracefully instead of failing."
           },
           {
             title: "Standardized PDF Report & Digital Audit Seal",
@@ -163,8 +180,78 @@ export const portfolioData = {
       }
     },
     {
-      id: "flowstate-lofi",
+      id: "terragrid",
       number: "03",
+      name: "TerraGrid AI — Geospatial Grid Intelligence",
+      category: "Geospatial Analytics & Government Proposal",
+      headline: "Renewable Energy Pre-Feasibility & Substation Screening Platform",
+      summary:
+        "A TypeScript full-stack geospatial screening platform built with React 19, MapLibre GL, Express, and Gemini 5-tool function calling. Aggregates live NASA POWER climatology, NREL PV/Wind metrics, and OpenStreetMap grid substations across a 120 km radius with 30-min spatial caching.",
+      featured: false,
+      hasAi: true,
+      aiBadge: "Geospatial + 5-Tool Gemini",
+      stack: [
+        "TypeScript",
+        "React 19",
+        "MapLibre GL",
+        "Node.js",
+        "Express",
+        "Gemini Function Calling",
+        "NASA POWER / NREL APIs",
+        "Spatial TTL Cache",
+        "Node tsx --test"
+      ],
+      liveUrl: "https://terragrid-ai.onrender.com/",
+      githubUrl: "https://github.com/siddharth387-debug/TerraGrid",
+      filterTags: ["all", "ai", "geospatial"],
+      timeline: "2026 (Faculty Research / Govt Proposal)",
+      caseStudy: {
+        overview:
+          "Engineered TerraGrid AI as a technical pre-feasibility screening platform for a faculty-backed government renewable energy proposal. Combines interactive MapLibre GL vector cartography with an auditable Express + Gemini tool-calling backend to evaluate solar and wind siting viability and substation interconnect distances across a 120 km assessment radius.",
+        problem:
+          "Preliminary renewable energy site screening requires correlating fragmented atmospheric irradiance datasets (NASA POWER), capacity-factor & LCOE models (NREL), generator registries (Global Energy Monitor), and regional transmission substations. Manually cross-referencing multiple portals slows down feasibility reviews, while ungrounded LLM chats often fabricate electrical ratings or site yields.",
+        solution:
+          "Built a TypeScript Express API gateway paired with a 5-tool Gemini function-calling orchestrator (POST /api/chat), multi-source spatial connectors with explicit LIVE vs. MODELED provenance tracking, honest 'Unrated' handling for incomplete OpenStreetMap substation assets, a 30-minute grid-cell TTL spatial cache (250-entry cap), and automated backend integration tests via tsx --test.",
+        architecture: {
+          client: "React 19 + TypeScript UI with MapLibre GL vector map, 120 km radius rings, Coordinate HUD, monthly climatology charts, and CSV export",
+          backend: "Express TypeScript API gateway exposing /api/spatial-intel, rate-limited /api/chat orchestrator, /api/connectors/test diagnostics, and key-protected /api/cache",
+          aiLayer: "Server-side @google/genai orchestrator executing 5 spatial tools (geocode_location, fetch_nasa_power_solar_wind, fetch_nrel_resource_assessment, search_gem_power_plants, query_grid_substations) with full trace telemetry",
+          cacheAndData: "In-memory SpatialCacheService (0.01° grid-cell keys, 30-min TTL, max 250 entries) backed by NASA POWER CERES/MERRA-2, NREL Solar v1, Nominatim, and Overpass APIs"
+        },
+        aiWorkflow: {
+          step1: "User clicks a corridor on the MapLibre canvas or enters a site query (e.g., Bhadla Solar Park, Rajasthan)",
+          step2: "Geocoding & Cache lookup resolve lat/lon into a rounded 0.01° grid-cell key (GET /api/spatial-intel)",
+          step3: "Gemini 5-tool orchestrator invokes NASA POWER, NREL PV/wind model, GEM plant catalog, and OSM substation Overpass connectors",
+          step4: "Backend attaches LIVE vs. MODELED provenance tags, computes geodesic Haversine distances to the 3 nearest substations, and caches the result",
+          step5: "UI renders the 120 km radius map, interconnect lines, LCOE & capacity factor metrics, and expandable tool-execution trace logs"
+        },
+        engineeringDecisions: [
+          {
+            title: "Auditable 5-Tool Gemini Orchestrator",
+            detail:
+              "Structured Gemini function calling into 5 typed geospatial tools with latency, cache-hit, and source provenance traces returned alongside every response so faculty and reviewers can verify how every number was derived."
+          },
+          {
+            title: "Data Provenance & Honest 'Unrated' Fallbacks",
+            detail:
+              "Labeled every climatology metric with explicit LIVE vs. MODELED badges when falling back from NREL/NASA endpoints to analytical models, and preserved unrated Overpass substations as 'Unrated' rather than inventing voltage ratings."
+          },
+          {
+            title: "30-Minute Grid-Cell Spatial Cache & Rate Guards",
+            detail:
+              "Implemented a bounded 250-entry spatial cache keyed by quantized latitude/longitude cells with admin-key protection on DELETE /api/cache, security headers, and rate-limited /api/chat endpoints verified via tsx --test."
+          },
+          {
+            title: "Regulatory Pre-Feasibility Boundaries",
+            detail:
+              "Surfaced explicit pre-feasibility screening disclaimers clarifying that preliminary GHI, capacity factor, and LCOE estimates supplement — rather than replace — statutory DPRs and CEA/CTUIL/STU interconnection studies."
+          }
+        ]
+      }
+    },
+    {
+      id: "flowstate-lofi",
+      number: "04",
       name: "FlowState Lo-Fi — Voice & Loop Extension",
       category: "Chrome Extension (Manifest V3) & Voice DSP",
       headline: "Hands-Free YouTube Beat Looping & Phonetic Voice Control",
@@ -233,7 +320,7 @@ export const portfolioData = {
     },
     {
       id: "service-marketplace",
-      number: "04",
+      number: "05",
       name: "ServeHub — Service Marketplace",
       category: "Service Listing Web Application",
       headline: "Local Services Discovery & Booking Platform",
@@ -282,13 +369,18 @@ export const portfolioData = {
             title: "Role-Based Access Control (RBAC)",
             detail:
               "Engineered multi-tenant authorization logic separating Customer booking actions, Provider schedule management, and Administrator moderation privileges."
+          },
+          {
+            title: "Known Limitation",
+            detail:
+              "Booking and payment flows are verified locally only — no payment gateway is integrated and the schema assumes a single provider per service."
           }
         ]
       }
     },
     {
       id: "developer-portfolio",
-      number: "05",
+      number: "06",
       name: "Developer Portfolio & Prompt Inspector",
       category: "Frontend Architecture & CI/CD",
       headline: "Interactive Technical Portfolio with Live Tooling",
@@ -406,7 +498,7 @@ export const portfolioData = {
   engineeringPhilosophy: {
     heading: "Systems First. Deterministic By Design.",
     statement:
-      "Reliable software depends on strict data contracts, defense-in-depth security, and predictable state transitions — whether executing an ACID SQL transaction, enforcing 4-tier RBAC, or constraining an LLM inference pipeline.",
+      "Reliable software depends on strict data contracts, defense-in-depth security, and predictable state transitions — whether executing an ACID SQL transaction, enforcing 5-role RBAC across a 4-stage approval chain, or constraining an LLM inference pipeline.",
     principles: [
       {
         title: "Defense-in-Depth Security",

@@ -22,6 +22,11 @@
   code, pre, .font-mono {
     font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
   }
+
+  section[id],
+  div[id] {
+    scroll-margin-top: 5rem;
+  }
 }
 
 /* Lenis Smooth Scroll Official Rules */

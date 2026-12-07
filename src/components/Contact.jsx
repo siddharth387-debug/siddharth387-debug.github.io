@@ -71,10 +71,10 @@ export const Contact = ({ onOpenResume }) => {
   )}`;
 
   return (
-    <div id="contact" className="space-y-16">
+    <div id="contact" className="space-y-16 scroll-mt-20">
       
       {/* Resume Banner Section (Section 14) */}
-      <section id="resume" className="py-16 border-b border-[#222b38] bg-[#0c1017]">
+      <section id="resume" className="py-16 border-b border-[#222b38] bg-[#0c1017] scroll-mt-20">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <div className="p-8 sm:p-10 rounded-2xl border border-[#222b38] bg-[#12171f] flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div className="space-y-2 max-w-xl">
